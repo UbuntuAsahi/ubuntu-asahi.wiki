@@ -1,21 +1,22 @@
 # Introduction
 
-The instructions below are based on https://kernelpanik.net/vulkan_and_steam_on_ubuntu_asahi/ and should work on both 24.04 (noble) and 25.10 (plucky).
+The instructions below are based on https://kernelpanik.net/vulkan_and_steam_on_ubuntu_asahi/ and should work on both 24.04 (noble) and 25.10 (questing).
 The page has been moved here in order to allow contribution from others.
 
 # Updates
 
-* 2025-11-30: The RootFS tarball includes Mesa 25.3.0 from kisak's PPA: https://launchpad.net/~kisak/+archive/ubuntu/kisak-mesa . Make sure to install Mesa from the same PPA locally in order to have the same version.
-* 2025-11-14: The RootFS tarball includes Mesa 25.2.7 from kisak's PPA: https://launchpad.net/~kisak/+archive/ubuntu/kisak-mesa . Make sure to install Mesa from the same PPA locally in order to have the same version.
-* 2025-11-03: The RootFS tarball has been updated to Ubuntu 25.10 (questing), which also works if the host system is Ubuntu 24.04. The RootFS tarball includes Mesa 25.2.6 from kisak's PPA: https://launchpad.net/~kisak/+archive/ubuntu/kisak-mesa . Make sure to install Mesa from the same PPA locally in order to have the same version.
+* 2025-11-30: The RootFS tarball includes Mesa 25.3.0 from kisak's PPA
+* 2025-11-14: The RootFS tarball includes Mesa 25.2.7 from kisak's PPA
+* 2025-11-03: The RootFS tarball has been updated to Ubuntu 25.10 (questing), which also works if the host system is Ubuntu 24.04 (noble).
+
+  The RootFS tarball includes Mesa 25.2.6 from kisak's PPA.
 * 2025-09-15: The following packages have been updated:
   * libkrun 1.15.1
   * virglrenderer 1.2.0
 
   The asahi & honeykrisp drivers are in upstream Mesa now. But existing Mesa packages in the Ubuntu default package repositories are still using older versions.
 
-  The RootFS tarball includes Mesa 25.2.2 from kisak's PPA: https://launchpad.net/~kisak/+archive/ubuntu/kisak-mesa
-Make sure to install Mesa from the same PPA locally in order to have the same version.
+  The RootFS tarball includes Mesa 25.2.2 from kisak's PPA.
 * 2025-07-21: FEX release 2507.1 fixes a regression in 2507 that caused Steam to not start anymore: https://github.com/FEX-Emu/FEX/releases/tag/FEX-2507.1
 
   The following packages have been updated:
@@ -39,16 +40,15 @@ The RootFS tarball has been updated to Ubuntu 25.04, which also works if the hos
   * libkrun 1.10.1
   * muvm 0.3.1
   * steam 0.13-2
-* 2024-12-17: Mesa 25.0.0~pre20241211-1asahi0.24.04 packages are available in the Ubuntu Asahi PPA now.
-* 2024-12-13: In case you installed hidpipe and sommelier previously, you can remove both packages now.
-hidpipe has been integrated into muvm and muvm defaults to x11bridge, not depending on sommelier anymore.
-
-  For the FEX root filesystem you can download a prepared tarball here or build your own.
 
 # Updated OpenGL & Vulkan drivers
 
-To get an up to date Mesa version on Ubuntu 24.04 (noble) and 25.04 (plucky), you need to add kisak's Mesa PPA sudo add-apt-repository ppa:kisak/kisak-mesa && sudo apt update && sudo apt upgrade and should get:
-"Mesa 25.2.6 - kisak-mesa PPA"
+To get an up to date Mesa version on Ubuntu 24.04 (noble), you need to add kisak's Mesa PPA:
+```
+$ sudo add-apt-repository ppa:kisak/kisak-mesa
+$ sudo apt update
+$ sudo apt upgrade
+```
 
 If new packages are not shown, then create /etc/apt/preferences.d/kisak with the following contents:
 ```
@@ -56,7 +56,7 @@ Package: *
 Pin: release o=LP-PPA-kisak-kisak-mesa
 Pin-Priority: 1001
 ```
-On Ubuntu 25.10 (questing) Mesa has already been updated to 25.2.2, so you can choose to skip this. If you want to have the latest bugfixes from Mesa stable releases, you can also install Mesa from this PPA.
+On Ubuntu 25.10 (questing) Mesa has already been updated to 25.2.2, which offers already GPU support for M1 and M2, so you can choose to skip this. If you want to have the latest bugfixes from Mesa stable releases, you should install Mesa from this PPA.
 
 vulkaninfo should show Vulkan API and conformance version 1.4.x:
 ```
@@ -65,15 +65,15 @@ $ vulkaninfo --summary
 Devices:
 ========
 GPU0:
-	apiVersion         = 1.4.318
-	driverVersion      = 25.2.6
+	apiVersion         = 1.4.328
+	driverVersion      = 25.3.0
 	vendorID           = 0x10005
 	deviceID           = 0x0000
 	deviceType         = PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU
 	deviceName         = Apple M2 Pro (G14S B1)
 	driverID           = DRIVER_ID_MESA_AGXV
 	driverName         = Honeykrisp
-	driverInfo         = Mesa 25.2.6 - kisak-mesa PPA
+	driverInfo         = Mesa 25.3.0 - kisak-mesa PPA
 	conformanceVersion = 1.4.0.0
 	deviceUUID         = 3707413d-f533-836a-de77-be4a659c5xxx
 	driverUUID         = 2c451509-2027-7133-95b1-5274a701bxxx
@@ -82,9 +82,9 @@ GPU0:
 
 # Ubuntu Asahi Gaming PPA
 
-The packages for Steam, muvm and dependencies are not uploaded to the main Ubuntu Asahi PPA yet, so we'll have to add mine as well.
+The packages for Steam, muvm and dependencies are not uploaded to the main Ubuntu Asahi PPA yet, so we'll have to add the Ubuntu Asahi Gaming PPA as well:
 ```
-sudo add-apt-repository ppa:kaazoo/ubuntu-asahi-gaming
+$ sudo add-apt-repository ppa:kaazoo/ubuntu-asahi-gaming
 ```
 In order to make sure the newer packages are preferred, we'll also have to increase the priority of the PPA in /etc/apt/preferences.d/kaazoo:
 ```
@@ -94,7 +94,6 @@ Pin-Priority: 1001
 ```
 
 ## Install Steam and dependencies
-Installation from Ubuntu packages
 
 Install steam, along with all dependencies:
 ```
@@ -102,6 +101,8 @@ $ sudo apt install steam
 ```
 
 # FEX
+
+FEX is an emulator that can run x86 software on arm64 hardware.
 
 Install FEX from their PPA:
 ```
@@ -118,7 +119,7 @@ You can download a tarball that I created or you build your own.
 
 ## Use prepared tarball
 
-Last update: 2025-11-03
+Last update: 2025-11-30
 
 ```
 $ cd ~/Downloads
@@ -139,11 +140,11 @@ $ cd RootFS
 $ ./build_image.py Configs/Ubuntu_25_10_asahi.json cache_dir rootfs_dir
 $ rsync -av rootfs_dir/Stage1_RootFS/ ~/.fex-emu/RootFS/Ubuntu_25_10
 ```
-Afterwards, run FEXConfig and select Ubuntu_25_10 as root FS.
+Afterwards, run FEXConfig and select `Ubuntu_25_10` as root FS.
 
 # Launch Steam
 
-Run a Python wrapper to start FEXBash inside muvm and execute Steam's launch script at ~/.local/share/fex-steam/steam-launcher/bin_steam.sh
+The `steam` command is actually a Python wrapper to start FEXBash inside muvm and execute Steam's launch script at ~/.local/share/fex-steam/steam-launcher/bin_steam.sh
 ```
 $ steam
 ```
