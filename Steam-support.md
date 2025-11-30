@@ -79,9 +79,10 @@ GPU0:
 	driverUUID         = 2c451509-2027-7133-95b1-5274a701bxxx
 ...
 ```
+
 # Ubuntu Asahi Gaming PPA
 
-The packages for Steam, muvm and dependencies are not uploaded to the Ubuntu Asahi PPA yet, so we'll have to add mine as well.
+The packages for Steam, muvm and dependencies are not uploaded to the main Ubuntu Asahi PPA yet, so we'll have to add mine as well.
 ```
 sudo add-apt-repository ppa:kaazoo/ubuntu-asahi-gaming
 ```
@@ -99,20 +100,23 @@ Install steam, along with all dependencies:
 ```
 $ sudo apt install steam
 ```
+
+# FEX
+
 Install FEX from their PPA:
 ```
 $ sudo add-apt-repository ppa:fex-emu/fex
 $ sudo apt install fex-emu-armv8.4
 ```
 
-## FEX root fileystem
+# FEX root fileystem
 
 FEX needs a root filesystem based on the same Ubuntu release that is running locally, but with i386 and amd64 packages, in order to support 32 and 64 bit applications.
 It's based on Ubuntu 25.10, which works on both 24.04 and 25.10 as host system.
 
 You can download a tarball that I created or you build your own.
 
-### Use prepared tarball
+## Use prepared tarball
 
 Last update: 2025-11-03
 
@@ -124,7 +128,7 @@ $ tar -xvzf Stage2_ubuntu-base-25.10-base-amd64.tar.gz -C ~/.fex-emu/RootFS/Ubun
 ```
 Afterwards, run FEXConfig and select Ubuntu_25_10 as root FS.
 
-### Build your own
+## Build your own
 
 A FEX root fs can be created with https://github.com/FEX-Emu/RootFS but needs to few customizations, in order to have the same mesa version in the VM as locally.
 
@@ -137,7 +141,7 @@ $ rsync -av rootfs_dir/Stage1_RootFS/ ~/.fex-emu/RootFS/Ubuntu_25_10
 ```
 Afterwards, run FEXConfig and select Ubuntu_25_10 as root FS.
 
-### Launch Steam
+# Launch Steam
 
 Run a Python wrapper to start FEXBash inside muvm and execute Steam's launch script at ~/.local/share/fex-steam/steam-launcher/bin_steam.sh
 ```
