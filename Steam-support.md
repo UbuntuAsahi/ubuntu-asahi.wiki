@@ -50,7 +50,7 @@ $ sudo apt update
 $ sudo apt upgrade
 ```
 
-If new packages are not shown, then create /etc/apt/preferences.d/kisak with the following contents:
+If new packages are not shown, then create `/etc/apt/preferences.d/kisak` with the following contents:
 ```
 Package: *
 Pin: release o=LP-PPA-kisak-kisak-mesa
