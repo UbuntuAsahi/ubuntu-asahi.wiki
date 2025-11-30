@@ -33,7 +33,7 @@ The RootFS tarball has been updated to Ubuntu 25.04, which also works if the hos
   * passt 0.0~git20250217.a1e48a0-1asahi1.24.04
 
   Please note that FEX releases newer than 2502 don't work properly with muvm / Steam. I had to block updates via "apt-mark hold fex-emu-armv8.4"
-2025-03-31: The following packages have been updated:
+* 2025-03-31: The following packages have been updated:
   * mesa 25.0.0~pre20250221
   * libxshmfence 1.3.3
   * libkrunfw 4.9.0
@@ -86,7 +86,7 @@ The packages for Steam, muvm and dependencies are not uploaded to the main Ubunt
 ```
 $ sudo add-apt-repository ppa:kaazoo/ubuntu-asahi-gaming
 ```
-In order to make sure the newer packages are preferred, we'll also have to increase the priority of the PPA in /etc/apt/preferences.d/kaazoo:
+In order to make sure the newer packages are preferred, we'll also have to increase the priority of the PPA in `/etc/apt/preferences.d/kaazoo`:
 ```
 Package: *
 Pin: release o=LP-PPA-kaazoo-ubuntu-asahi-gaming
@@ -119,15 +119,13 @@ You can download a tarball that I created or you build your own.
 
 ## Use prepared tarball
 
-Last update: 2025-11-30
-
 ```
 $ cd ~/Downloads
 $ wget https://kernelpanik.net/content/images/Stage2_ubuntu-base-25.10-base-amd64.tar.gz
 $ mkdir -p ~/.fex-emu/RootFS/Ubuntu_25_10
 $ tar -xvzf Stage2_ubuntu-base-25.10-base-amd64.tar.gz -C ~/.fex-emu/RootFS/Ubuntu_25_10
 ```
-Afterwards, run FEXConfig and select Ubuntu_25_10 as root FS.
+Afterwards, run FEXConfig and select `Ubuntu_25_10` as root FS.
 
 ## Build your own
 
