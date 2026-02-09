@@ -5,6 +5,10 @@ The page has been moved here in order to allow contribution from others.
 
 # Updates
 
+* 2026-02-09: The following packages have been updated:
+  * libkrunfw 5.2.0
+  * libkrun 1.17.2
+  * muvm 0.5.0
 * 2025-11-30: The RootFS tarball includes Mesa 25.3.0 from kisak's PPA
 * 2025-11-14: The RootFS tarball includes Mesa 25.2.7 from kisak's PPA
 * 2025-11-03: The RootFS tarball has been updated to Ubuntu 25.10 (questing), which also works if the host system is Ubuntu 24.04 (noble).
