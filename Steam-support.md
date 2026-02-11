@@ -5,6 +5,7 @@ The page has been moved here in order to allow contribution from others.
 
 # Updates
 
+* 2026-02-11: The RootFS tarball includes Mesa 25.3.5 from kisak's PPA
 * 2026-02-09: The following packages have been updated:
   * libkrunfw 5.2.0
   * libkrun 1.17.2
