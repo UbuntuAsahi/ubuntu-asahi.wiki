@@ -140,7 +140,7 @@ A FEX root fs can be created with https://github.com/FEX-Emu/RootFS but needs to
 $ cd ~/Downloads
 $ git clone https://github.com/kaazoo/RootFS.git
 $ cd RootFS
-$ ./build_image.py Configs/Ubuntu_25_10_asahi.json cache_dir rootfs_dir
+$ ./build_image.py -disable-kvm Configs/Ubuntu_25_10_asahi.json cache_dir rootfs_dir
 $ rsync -av rootfs_dir/Stage1_RootFS/ ~/.fex-emu/RootFS/Ubuntu_25_10
 ```
 Afterwards, run FEXConfig and select `Ubuntu_25_10` as root FS.
