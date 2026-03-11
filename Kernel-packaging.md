@@ -5,7 +5,7 @@
 3. Copy debian.asahi-arm directory from old ubuntu asahi kernel to this newly merged one
 4. Update config as described in https://discourse.ubuntu.com/t/kernel-configuration-in-ubuntu/35857
 5. Update debian/debian.env to point to debian.asahi-arm
-6. Build, see https://discourse.ubuntu.com/t/how-to-build-your-own-ubuntu-concept-x-elite-kernel/49941 for some discussion ob building kernels and config management
+6. Build, see https://discourse.ubuntu.com/t/how-to-build-your-own-ubuntu-concept-x-elite-kernel/49941 for some discussion on building kernels and config management
 
 ## WIP for tag [asahi-6.18.15-1](https://github.com/AsahiLinux/linux/releases/tag/asahi-6.18.15-1)
 
@@ -30,5 +30,14 @@
    cp -av ../linux-asahi-arm-6.17.0/debian.asahi-arm .
    ```
 4. Update config as described in https://discourse.ubuntu.com/t/kernel-configuration-in-ubuntu/35857
-
-
+   ```
+   TODO
+   ```
+5. Update debian/debian.env to point to debian.asahi-arm:
+   ```
+   DEBIAN=debian.asahi-arm
+   ```
+6. Build, see https://discourse.ubuntu.com/t/how-to-build-your-own-ubuntu-concept-x-elite-kernel/49941 for some discussion on building kernels and config management
+   ```
+   TODO
+   ```
