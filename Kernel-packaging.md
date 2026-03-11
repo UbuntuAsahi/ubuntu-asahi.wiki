@@ -29,15 +29,19 @@
    cd ../linux-ubuntu-resolute-bridge-next-6.18
    cp -av ../linux-asahi-arm-6.17.0/debian.asahi-arm .
    ```
-4. Update config as described in https://discourse.ubuntu.com/t/kernel-configuration-in-ubuntu/35857
-   ```
-   TODO
-   ```
-5. Update debian/debian.env to point to debian.asahi-arm:
+4. Update debian/debian.env to point to debian.asahi-arm:
    ```
    DEBIAN=debian.asahi-arm
    ```
+5. Update config as described in https://discourse.ubuntu.com/t/kernel-configuration-in-ubuntu/35857
+   ```
+   fakeroot debian/rules clean updateconfigs
+   ```
 6. Build, see https://discourse.ubuntu.com/t/how-to-build-your-own-ubuntu-concept-x-elite-kernel/49941 for some discussion on building kernels and config management
    ```
-   TODO
+   sudo apt install libtraceevent-dev libtracefs-dev libbpf-dev libpci-dev
+   fakeroot ./debian/rules clean
+   ./debian/rules updateconfigs
+   fakeroot ./debian/rules binary-arm64-asahi-arm
+   
    ```
