@@ -9,7 +9,7 @@
 
 ## WIP for tag [asahi-6.18.15-1](https://github.com/AsahiLinux/linux/releases/tag/asahi-6.18.15-1)
 
-1. Find Ubuntu kernel with version 6.18.x in https://code.launchpad.net/~ubuntu-kernel
+1. Find Ubuntu kernel with version 6.18.x in https://code.launchpad.net/~ubuntu-kernel  
    There is the "bridge-next" branch for resolute, which is based on 6.18.5:
    ```
    git clone --single-branch -b bridge-next https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/resolute linux-ubuntu-resolute-bridge-next-6.18
@@ -18,6 +18,9 @@
    ```
    cd linux-ubuntu-resolute-bridge-next-6.18
    git remote add asahi https://github.com/AsahiLinux/linux.git
+   git fetch asahi
+   git checkout -b ubuntu-asahi-6.18.15-1 asahi-6.18.15-1
+   git rebase -X ours bridge-next
    ...
    ```
 
