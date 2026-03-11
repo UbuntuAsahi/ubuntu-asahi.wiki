@@ -21,6 +21,14 @@
    git fetch asahi
    git checkout -b ubuntu-asahi-6.18.15-1 asahi-6.18.15-1
    git rebase -X ours bridge-next
-   ...
    ```
+3. Copy debian.asahi-arm directory from old ubuntu asahi kernel to this newly merged one:
+   ```
+   cd ..
+   pull-ppa-source --ppa vpeixoto/asahi linux-asahi-arm noble
+   cd ../linux-ubuntu-resolute-bridge-next-6.18
+   cp -av ../linux-asahi-arm-6.17.0/debian.asahi-arm .
+   ```
+4. Update config as described in https://discourse.ubuntu.com/t/kernel-configuration-in-ubuntu/35857
+
 
