@@ -22,18 +22,18 @@
    git checkout -b ubuntu-asahi-6.18.15-1 asahi-6.18.15-1
    git rebase -X ours bridge-next
    ```
-1. Copy debian.asahi-arm directory from old ubuntu asahi kernel to this newly merged one:
+1. Copy `debian.asahi-arm` directory from old Ubuntu Asahi kernel to this newly merged one:
    ```
    cd ..
    pull-ppa-source --ppa vpeixoto/asahi linux-asahi-arm noble
    cd ../linux-ubuntu-resolute-bridge-next-6.18
    cp -av ../linux-asahi-arm-6.17.0/debian.asahi-arm .
    ```
-1. Update debian/debian.env to point to debian.asahi-arm:
+1. Update `debian/debian.env` to point to `debian.asahi-arm`:
    ```
    DEBIAN=debian.asahi-arm
    ```
-1. Update kernel major version in debian.asahi-arm/variants
+1. Update kernel major version in `debian.asahi-arm/variants`:
    ```
    -6.18
    ```
@@ -41,7 +41,7 @@
    ```
    fakeroot debian/rules clean updateconfigs
    ```
-1. Add changelog entry in debian.asahi-arm/changelog:
+1. Add changelog entry in `debian.asahi-arm/changelog`:
    ```
    linux-asahi-arm (6.18.0-1001.1) noble; urgency=medium
 
