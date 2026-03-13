@@ -56,7 +56,6 @@
    fakeroot ./debian/rules clean
    ./debian/rules updateconfigs
    fakeroot ./debian/rules binary-asahi-arm
-   
    ```
 1. Install packages and test booting the new kernel:
    ```
