@@ -58,3 +58,7 @@
    fakeroot ./debian/rules binary-asahi-arm
    
    ```
+1. Install packages and test booting the new kernel:
+   ```
+   sudo apt install ../linux-buildinfo-6.18.0-1001-asahi-arm_6.18.0-1001.1_arm64.deb ../linux-image-6.18.0-1001-asahi-arm_6.18.0-1001.1_arm64.deb ../linux-modules-6.18.0-1001-asahi-arm_6.18.0-1001.1_arm64.deb
+   ```
