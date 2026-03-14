@@ -76,7 +76,7 @@
    ```
 1. Build, see https://discourse.ubuntu.com/t/how-to-build-your-own-ubuntu-concept-x-elite-kernel/49941 for some discussion on building kernels and config management
    ```
-   sudo apt install libtraceevent-dev libtracefs-dev libbpf-dev libpci-dev bindgen-0.71 rust-1.89-all rust-1.89-src
+   sudo apt install libtraceevent-dev libtracefs-dev libbpf-dev libpci-dev libaudit-dev libcap-dev libdebuginfod-dev libiberty-dev libnewt-dev libnuma-dev libunwind8-dev pahole bindgen-0.71 rust-1.89-all rust-1.89-src
    export PATH=/lib/bindgen-0.71/bin:/usr/lib/rust-1.89/bin:$PATH
    fakeroot make rustavailable
    fakeroot ./debian/rules clean
