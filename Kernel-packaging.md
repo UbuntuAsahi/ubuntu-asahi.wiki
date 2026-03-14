@@ -81,28 +81,17 @@
    fakeroot make rustavailable
    fakeroot ./debian/rules clean
    ./debian/rules updateconfigs
-   fakeroot ./debian/rules binary-asahi-arm
+   dpkg-buildpackage -b -d
    ```
 1. Install packages and test booting the new kernel:
    ```
-   sudo apt install ../linux-buildinfo-6.18.0-1001-asahi-arm_6.18.0-1001.1_arm64.deb ../linux-image-6.18.0-1001-asahi-arm_6.18.0-1001.1_arm64.deb ../linux-modules-6.18.0-1001-asahi-arm_6.18.0-1001.1_arm64.deb
+   sudo apt install ../linux-buildinfo-6.18.0-1001-asahi-arm_6.18.0-1001.1_arm64.deb ../linux-image-6.18.0-1001-asahi-arm_6.18.0-1001.1_arm64.deb ../linux-modules-6.18.0-1001-asahi-arm_6.18.0-1001.1_arm64.deb 
    ```
-1. Investigate why headers and tools can't be installed:
+1. Build source package:
    ```
-   sudo apt install ../linux-headers-6.18.0-1001-asahi-arm_6.18.0-1001.1_arm64.deb ../linux-tools-6.18.0-1001-asahi-arm_6.18.0-1001.1_arm64.deb
-   Reading package lists... Done
-   Building dependency tree... Done
-   Reading state information... Done
-   Note, selecting 'linux-headers-6.18.0-1001-asahi-arm' instead of '../linux-headers-6.18.0-1001-asahi-arm_6.18.0-1001.1_arm64.deb'
-   Note, selecting 'linux-tools-6.18.0-1001-asahi-arm' instead of '../linux-tools-6.18.0-1001-asahi-arm_6.18.0-1001.1_arm64.deb'
-   Some packages could not be installed. This may mean that you have
-   requested an impossible situation or if you are using the unstable
-   distribution that some required packages have not yet been created
-   or been moved out of Incoming.
-   The following information may help to resolve the situation:
-
-   The following packages have unmet dependencies:
-    linux-headers-6.18.0-1001-asahi-arm : Depends: linux-asahi-arm-headers-6.18.0-1001 but it is not installable
-    linux-tools-6.18.0-1001-asahi-arm : Depends: linux-asahi-arm-tools-6.18.0-1001 but it is not installable
-   E: Unable to correct problems, you have held broken packages.
+   dpkg-buildpackage -S -d
+   ```
+1. Upload source package to PPA:
+   ```
+   dput ppa:kaazoo/ubuntu-asahi-kernel-updates ../linux-asahi-arm_6.18.0-1001.1_source.changes
    ```
