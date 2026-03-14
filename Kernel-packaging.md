@@ -43,8 +43,9 @@
    -       return common_file_perm(OP_FPERM, file, mask, true);
    +       return common_file_perm(OP_FPERM, file, mask);
     }
- ```
- static int apparmor_file_lock(struct file *file, unsigned int cmd)
+ 
+    static int apparmor_file_lock(struct file *file, unsigned int cmd)
+   ```
 1. Copy `debian.asahi-arm` directory from old Ubuntu Asahi kernel to this newly merged one:
    ```
    cd ..
