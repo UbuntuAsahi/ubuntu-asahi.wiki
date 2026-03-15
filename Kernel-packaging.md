@@ -81,7 +81,7 @@
    fakeroot make rustavailable
    fakeroot ./debian/rules clean
    ./debian/rules updateconfigs
-   dpkg-buildpackage -b -d
+   dpkg-buildpackage -b -nc
    ```
 1. Install packages and test booting the new kernel:
    ```
@@ -89,7 +89,7 @@
    ```
 1. Build source package:
    ```
-   dpkg-buildpackage -S -d
+   dpkg-buildpackage -S
    ```
 1. Upload source package to PPA:
    ```
