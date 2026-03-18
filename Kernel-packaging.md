@@ -81,6 +81,7 @@
    fakeroot make rustavailable
    fakeroot ./debian/rules clean
    ./debian/rules updateconfigs
+   # remove line with "CONFIG_DRM_MSM_VALIDATE_XML" from debian.asahi-arm/config/annotations
    dpkg-buildpackage -b -nc
    ```
 1. Install packages and test booting the new kernel:
