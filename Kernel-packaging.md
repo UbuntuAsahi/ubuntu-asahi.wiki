@@ -57,20 +57,25 @@
    ```
    DEBIAN=debian.asahi-arm
    ```
-1. Update kernel major version in `debian.asahi-arm/variants`:
+1. Update kernel major version in `debian/debian.asahi-arm/variants`:
    ```
    -6.18
    ```
-1. (noble) Set Rust build tool paths in `debian.asahi-arm/rules.d/arm64.mk`:
+1. (noble) Set Rust build tool paths in `debian/debian.asahi-arm/rules.d/arm64.mk`:
    ```
    rustc = /usr/lib/rust-1.89/bin/rustc
    rustfmt = /usr/lib/rust-1.89/bin/rustfmt
    bindgen = /lib/bindgen-0.71/bin/bindgen
    ```
-1. (questing) Set Rust build tool paths in `debian.asahi-arm/rules.d/arm64.mk`:
+1. (questing) Set Rust build tool paths in `debian/debian.asahi-arm/rules.d/arm64.mk`:
    ```
    rustc = /usr/lib/rust-1.89/bin/rustc
    rustfmt = /usr/lib/rust-1.89/bin/rustfmt
+   ```
+1. Update `debian/debian.asahi-arm/dkms-versions`:
+   ```
+   zfs-linux 2.4.1-1ubuntu1 modulename=zfs debpath=pool/universe/z/%package%/zfs-dkms_%version%_all.deb arch=amd64 arch=arm64 arch=ppc64el arch=s390x rprovides=spl-modules rprovides=spl-dkms rprovides=zfs-modules rprovides=zfs-dkms
+   v4l2loopback 0.15.3-1ubuntu1 modulename=v4l2loopback debpath=pool/universe/v/%package%/v4l2loopback-dkms_%version%_all.deb arch=amd64 rprovides=v4l2loopback-modules rprovides=v4l2loopback-dkms
    ```
 1. Add changelog entry in `debian.asahi-arm/changelog`:
    ```
@@ -190,4 +195,20 @@
      This package will always depend on the latest complete Asahi ARM Linux kernel
      and headers.
    ```
-
+1. Update `debian/dkms-versions`:
+   ```
+   zfs-linux 2.4.1-1ubuntu1 modulename=zfs debpath=pool/universe/z/%package%/zfs-dkms_%version%_all.deb arch=amd64 arch=arm64 arch=ppc64el arch=s390x rprovides=spl-modules rprovides=spl-dkms rprovides=zfs-modules rprovides=zfs-dkms
+   v4l2loopback 0.15.3-1ubuntu1 modulename=v4l2loopback debpath=pool/universe/v/%package%/v4l2loopback-dkms_%version%_all.deb arch=amd64 rprovides=v4l2loopback-modules rprovides=v4l2loopback-dkms
+   ```
+1. Update kernel major version in `debian/debian.asahi-arm/variants`:
+   ```
+   -6.18
+   ```
+1. Build source package:
+   ```
+   dpkg-buildpackage -S
+   ```
+1. Upload source package to PPA:
+   ```
+   dput ppa:kaazoo/ubuntu-asahi-kernel-updates ../linux-meta-asahi-arm_6.18.0.1001.1_source.changes
+   ```
