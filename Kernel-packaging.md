@@ -65,7 +65,7 @@
    ```
    rustc = /usr/lib/rust-1.89/bin/rustc
    rustfmt = /usr/lib/rust-1.89/bin/rustfmt
-   # bindgen = /lib/bindgen-0.71/bin/bindgen
+   bindgen = /lib/bindgen-0.71/bin/bindgen
    ```
 1. (questing) Set Rust build tool paths in `debian.asahi-arm/rules.d/arm64.mk`:
    ```
@@ -110,7 +110,7 @@
    ```
 1. Install packages and test booting the new kernel:
    ```
-   sudo apt install ../linux-*6.18.0-1001-asahi-arm_6.18.0-1001.1_arm64.deb
+   sudo apt install ../linux-*6.18.0*.deb
    ```
 1. Build source package:
    ```
