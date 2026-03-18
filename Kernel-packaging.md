@@ -120,3 +120,74 @@
    ```
    dput ppa:kaazoo/ubuntu-asahi-kernel-updates ../linux-asahi-arm_6.18.0-1001.1_source.changes
    ```
+
+### Kernel meta package
+
+1. Download source package from older release:
+   ```
+   pull-ppa-source --ppa vpeixoto/asahi linux-meta-asahi-arm noble
+   ```
+1. Copy directory:
+   ```
+   cp -av linux-meta-asahi-arm-6.17.0.1001.1 linux-meta-asahi-arm-6.18.0.1001.1
+   cd linux-meta-asahi-arm-6.18.0.1001.1
+   ```
+1. Edit `debian/control` and replace version:
+   ```
+   $ diff -urN linux-meta-asahi-arm-6.17.0.1001.1/debian/control linux-meta-asahi-arm-6.18.0.1001.1/debian/control
+   --- linux-meta-asahi-arm-6.17.0.1001.1/debian/control	2026-03-11 23:52:16.978074975 +0100
+   +++ linux-meta-asahi-arm-6.18.0.1001.1/debian/control	2026-03-18 21:10:07.275970638 +0100
+   @@ -5,8 +5,8 @@
+    Standards-Version: 3.9.8
+    Build-Depends: dpkg (>= 1.13.19), debhelper (>= 9), gawk
+    Build-Depends-Arch:
+   - linux-asahi-arm-headers-6.17.0-1001,
+   - linux-headers-6.17.0-1001-asahi-arm,
+   + linux-asahi-arm-headers-6.18.0-1001,
+   + linux-headers-6.18.0-1001-asahi-arm,
+    Vcs-Git: git://git.launchpad.net/~ubuntu-asahi/+git/linux-meta-asahi-arm -b asahi-arm-6.12
+ 
+    Package: linux-headers-apple-arm
+   @@ -40,7 +40,7 @@
+    Description: Complete Asahi ARM Linux kernel and headers (dummy transitional packages)
+     Transitional package for upgrades from linux-apple-arm to linux-asahi-arm.
+ 
+   -Package: linux-headers-asahi-arm-6.17
+   +Package: linux-headers-asahi-arm-6.18
+    Architecture: arm64
+    Section: kernel
+    Depends: ${misc:Depends}, linux-headers-${kernel-abi-version}-asahi-arm
+   @@ -48,7 +48,7 @@
+     This package will always depend on the latest Asahi ARM kernel headers
+     available.
+ 
+   -Package: linux-image-asahi-arm-6.17
+   +Package: linux-image-asahi-arm-6.18
+    Architecture: arm64
+    Section: kernel
+    Provides: ${dkms:v4l2loopback-modules} ${dkms:zfs-modules} ${dkms:virtualbox-guest-modules} ${dkms:wireguard-linux-compat-modules}
+   @@ -57,7 +57,7 @@
+     This package will always depend on the latest Asahi ARM kernel image
+     available.
+ 
+   -Package: linux-tools-asahi-arm-6.17
+   +Package: linux-tools-asahi-arm-6.18
+    Architecture: arm64
+    Section: kernel
+    Provides: linux-tools
+   @@ -66,11 +66,11 @@
+     This package will always depend on the latest Asahi ARM kernel tools
+     available.
+ 
+   -Package: linux-asahi-arm-6.17
+   +Package: linux-asahi-arm-6.18
+    Architecture: arm64
+    Section: kernel
+    Provides: kernel-testing--linux-asahi-arm--full--asahi-arm,
+   -Depends: ${misc:Depends}, linux-image-asahi-arm-6.17 (= ${binary:Version}), linux-headers-asahi-arm-6.17 (= ${binary:Version})
+   +Depends: ${misc:Depends}, linux-image-asahi-arm-6.18 (= ${binary:Version}), linux-headers-asahi-arm-6.18 (= ${binary:Version})
+    Description: Complete Asahi ARM Linux kernel and headers
+     This package will always depend on the latest complete Asahi ARM Linux kernel
+     and headers.
+   ```
+
