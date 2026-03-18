@@ -61,9 +61,16 @@
    ```
    -6.18
    ```
-1. Update config as described in https://discourse.ubuntu.com/t/kernel-configuration-in-ubuntu/35857
+1. (noble) Set Rust build tool paths in `debian.asahi-arm/rules.d/arm64.mk`:
    ```
-   fakeroot debian/rules clean updateconfigs
+   rustc = /usr/lib/rust-1.89/bin/rustc
+   rustfmt = /usr/lib/rust-1.89/bin/rustfmt
+   # bindgen = /lib/bindgen-0.71/bin/bindgen
+   ```
+1. (questing) Set Rust build tool paths in `debian.asahi-arm/rules.d/arm64.mk`:
+   ```
+   rustc = /usr/lib/rust-1.89/bin/rustc
+   rustfmt = /usr/lib/rust-1.89/bin/rustfmt
    ```
 1. Add changelog entry in `debian.asahi-arm/changelog`:
    ```
