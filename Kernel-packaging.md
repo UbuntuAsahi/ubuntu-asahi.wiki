@@ -7,7 +7,7 @@
 5. Update debian/debian.env to point to debian.asahi-arm
 6. Build, see https://discourse.ubuntu.com/t/how-to-build-your-own-ubuntu-concept-x-elite-kernel/49941 for some discussion on building kernels and config management
 
-## Kernel package for tag [asahi-6.18.15-1](https://github.com/AsahiLinux/linux/releases/tag/asahi-6.18.15-1)
+# Kernel package for tag [asahi-6.18.15-1](https://github.com/AsahiLinux/linux/releases/tag/asahi-6.18.15-1)
 
 1. Find Ubuntu kernel with version 6.18.x in https://code.launchpad.net/~ubuntu-kernel  
    There is the "bridge-next" branch for resolute, which is based on 6.18.5:
@@ -126,7 +126,7 @@
    dput ppa:kaazoo/ubuntu-asahi-kernel-updates ../linux-asahi-arm_6.18.0-1001.1_source.changes
    ```
 
-### Kernel meta package
+## Kernel meta package
 
 1. Download source package from older release:
    ```
