@@ -88,6 +88,7 @@
    ```
 1. (questing) Remove options from `debian.asahi-arm/config/annotations`:
    ```
+   CONFIG_DRM_MSM_VALIDATE_XML
    CONFIG_CC_HAS_COUNTED_BY
    CONFIG_CC_HAS_MIN_FUNCTION_ALIGNMENT
    CONFIG_CC_HAS_MULTIDIMENSIONAL_NONSTRING
