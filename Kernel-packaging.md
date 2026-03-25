@@ -206,6 +206,14 @@
    ```
    -6.18
    ```
+1. Update `debian/changelog`:
+   ```
+   linux-meta-asahi-arm (6.18.0.1001.1) noble; urgency=medium
+
+     * Bump ABI 6.18.0-1001
+
+    -- Andreas Schröder <andreas@kernelpanik.net>  Tue, 17 Mar 2026 07:54:00 +0100
+   ```
 1. Build source package:
    ```
    dpkg-buildpackage -S
