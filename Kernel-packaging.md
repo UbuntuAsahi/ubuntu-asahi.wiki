@@ -220,7 +220,6 @@
 1. Find Ubuntu kernel with version 6.19.x in https://code.launchpad.net/~ubuntu-kernel  
    There is the "bridge-next" branch for resolute, which is based on 6.19.8:
    ```
-   # update existing "bridge-next" branch
    cd linux-ubuntu-resolute-bridge-next
    cp -av debian.asahi-arm debian.asahi-arm_backup
    git checkout bridge-next
@@ -244,6 +243,68 @@
 1. Update kernel major version in `debian/debian.asahi-arm/variants`:
    ```
    -6.19
+   ```
+1. Fix security/apparmor/include/policy_unpack.h b/security/apparmor/include/policy_unpack.h:
+   ```
+   diff --git a/security/apparmor/include/policy_unpack.h b/security/apparmor/include/policy_unpack.h
+   index c24fd23486db..f48c96b7356e 100644
+   --- a/security/apparmor/include/policy_unpack.h
+   +++ b/security/apparmor/include/policy_unpack.h
+   @@ -181,12 +181,6 @@ static inline void aa_put_profile_loaddata(struct aa_loaddata *data)
+                   kref_put(&data->pcount, aa_ploaddata_kref);
+    }
+ 
+   -static inline void aa_put_profile_loaddata(struct aa_loaddata *data)
+   -{
+   -       if (data)
+   -               kref_put(&data->pcount, aa_ploaddata_kref);
+   -}
+   -
+    #if IS_ENABLED(CONFIG_KUNIT)
+    bool aa_inbounds(struct aa_ext *e, size_t size);
+    size_t aa_unpack_u16_chunk(struct aa_ext *e, char **chunk);
+   ```
+1. Fix security/apparmor/policy_unpack.c:
+   ```
+   diff --git a/security/apparmor/policy_unpack.c b/security/apparmor/policy_unpack.c
+   index 012619b17884..195bfa2cd186 100644
+   index 012619b17884..195bfa2cd186 100644
+   --- a/security/apparmor/policy_unpack.c
+   +++ b/security/apparmor/policy_unpack.c
+   @@ -145,33 +145,6 @@ static void do_ploaddata_rmfs(struct work_struct *work)
+           aa_put_i_loaddata(d);
+    }
+ 
+   -void aa_ploaddata_kref(struct kref *kref)
+   -{
+   -       struct aa_loaddata *d = container_of(kref, struct aa_loaddata, pcount);
+   -
+   -       do_loaddata_free(d);
+   -}
+   -
+   -/*
+   - * need to take the ns mutex lock which is NOT safe most places that
+   - * put_loaddata is called, so we have to delay freeing it
+   - */
+   -static void do_ploaddata_rmfs(struct work_struct *work)
+   -{
+   -       struct aa_loaddata *d = container_of(work, struct aa_loaddata, work);
+   -       struct aa_ns *ns = aa_get_ns(d->ns);
+   -
+   -       if (ns) {
+   -               mutex_lock_nested(&ns->lock, ns->level);
+   -               /* remove fs ref to loaddata */
+   -               __aa_fs_remove_rawdata(d);
+   -               mutex_unlock(&ns->lock);
+   -               aa_put_ns(ns);
+   -       }
+   -       /* called by dropping last pcount, so drop its associated icount */
+   -       aa_put_i_loaddata(d);
+   -}
+   -
+    void aa_ploaddata_kref(struct kref *kref)
+    {
+           struct aa_loaddata *d = container_of(kref, struct aa_loaddata, pcount);
    ```
 1. (noble) Set Rust build tool paths in `debian/debian.asahi-arm/rules.d/arm64.mk`:
    ```
