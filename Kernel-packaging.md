@@ -224,7 +224,7 @@
    cd linux-ubuntu-resolute-bridge-next
    cp -av debian.asahi-arm debian.asahi-arm_backup
    git checkout bridge-next
-   git fetch
+   git pull
    ```
 1. Rebase all the Asahi changes on top of that:
    ```
