@@ -12,11 +12,11 @@
 1. Find Ubuntu kernel with version 6.18.x in https://code.launchpad.net/~ubuntu-kernel  
    There is the "bridge-next" branch for resolute, which is based on 6.18.5:
    ```
-   git clone --single-branch -b bridge-next https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/resolute linux-ubuntu-resolute-bridge-next-6.18
+   git clone --single-branch -b bridge-next https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/resolute linux-ubuntu-resolute-bridge-next
    ```
 1. Rebase all the Asahi changes on top of that:
    ```
-   cd linux-ubuntu-resolute-bridge-next-6.18
+   cd linux-ubuntu-resolute-bridge-next
    git remote add asahi https://github.com/AsahiLinux/linux.git
    git fetch asahi
    git checkout -b ubuntu-asahi-6.18.15-1 asahi-6.18.15-1
@@ -219,11 +219,12 @@
    There is the "bridge-next" branch for resolute, which is based on 6.19.8:
    ```
    # create new clone:
-   git clone --single-branch -b bridge-next https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/resolute linux-ubuntu-resolute-bridge-next-6.19
+   git clone --single-branch -b bridge-next https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/resolute linux-ubuntu-resolute-bridge-next
    # or update existing "bridge-next" branch
-   mv linux-ubuntu-resolute-bridge-next-6.18 linux-ubuntu-resolute-bridge-next-6.19
-   cd linux-ubuntu-resolute-bridge-next-6.19
-   
+   cd linux-ubuntu-resolute-bridge-next
+   cp -av debian.asahi-arm debian.asahi-arm_backup
+   git checkout bridge-next
+   git fetch
    ```
 1. Rebase all the Asahi changes on top of that:
    ```
