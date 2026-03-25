@@ -368,28 +368,24 @@
 
 ## Kernel meta package
 
-1. Download source package from older release:
-   ```
-   pull-ppa-source --ppa vpeixoto/asahi linux-meta-asahi-arm noble
-   ```
 1. Copy directory:
    ```
-   cp -av linux-meta-asahi-arm-6.17.0.1001.1 linux-meta-asahi-arm-6.18.0.1001.1
-   cd linux-meta-asahi-arm-6.18.0.1001.1
+   cp -av linux-meta-asahi-arm-6.18.0.1001.1 linux-meta-asahi-arm-6.19.0.1001.1
+   cd linux-meta-asahi-arm-6.19.0.1001.1
    ```
 1. Edit `debian/control` and replace version:
    ```
-   $ diff -urN linux-meta-asahi-arm-6.17.0.1001.1/debian/control linux-meta-asahi-arm-6.18.0.1001.1/debian/control
-   --- linux-meta-asahi-arm-6.17.0.1001.1/debian/control	2026-03-11 23:52:16.978074975 +0100
-   +++ linux-meta-asahi-arm-6.18.0.1001.1/debian/control	2026-03-18 21:10:07.275970638 +0100
+   $ diff -urN linux-meta-asahi-arm-6.18.0.1001.1/debian/control linux-meta-asahi-arm-6.19.0.1001.1/debian/control
+   --- linux-meta-asahi-arm-6.18.0.1001.1/debian/control	2026-03-11 23:52:16.978074975 +0100
+   +++ linux-meta-asahi-arm-6.19.0.1001.1/debian/control	2026-03-18 21:10:07.275970638 +0100
    @@ -5,8 +5,8 @@
     Standards-Version: 3.9.8
     Build-Depends: dpkg (>= 1.13.19), debhelper (>= 9), gawk
     Build-Depends-Arch:
-   - linux-asahi-arm-headers-6.17.0-1001,
-   - linux-headers-6.17.0-1001-asahi-arm,
-   + linux-asahi-arm-headers-6.18.0-1001,
-   + linux-headers-6.18.0-1001-asahi-arm,
+   - linux-asahi-arm-headers-6.18.0-1001,
+   - linux-headers-6.18.0-1001-asahi-arm,
+   + linux-asahi-arm-headers-6.19.0-1001,
+   + linux-headers-6.19.0-1001-asahi-arm,
     Vcs-Git: git://git.launchpad.net/~ubuntu-asahi/+git/linux-meta-asahi-arm -b asahi-arm-6.12
  
     Package: linux-headers-apple-arm
@@ -397,8 +393,8 @@
     Description: Complete Asahi ARM Linux kernel and headers (dummy transitional packages)
      Transitional package for upgrades from linux-apple-arm to linux-asahi-arm.
  
-   -Package: linux-headers-asahi-arm-6.17
-   +Package: linux-headers-asahi-arm-6.18
+   -Package: linux-headers-asahi-arm-6.18
+   +Package: linux-headers-asahi-arm-6.19
     Architecture: arm64
     Section: kernel
     Depends: ${misc:Depends}, linux-headers-${kernel-abi-version}-asahi-arm
@@ -406,8 +402,8 @@
      This package will always depend on the latest Asahi ARM kernel headers
      available.
  
-   -Package: linux-image-asahi-arm-6.17
-   +Package: linux-image-asahi-arm-6.18
+   -Package: linux-image-asahi-arm-6.18
+   +Package: linux-image-asahi-arm-6.19
     Architecture: arm64
     Section: kernel
     Provides: ${dkms:v4l2loopback-modules} ${dkms:zfs-modules} ${dkms:virtualbox-guest-modules} ${dkms:wireguard-linux-compat-modules}
@@ -415,8 +411,8 @@
      This package will always depend on the latest Asahi ARM kernel image
      available.
  
-   -Package: linux-tools-asahi-arm-6.17
-   +Package: linux-tools-asahi-arm-6.18
+   -Package: linux-tools-asahi-arm-6.18
+   +Package: linux-tools-asahi-arm-6.19
     Architecture: arm64
     Section: kernel
     Provides: linux-tools
@@ -424,25 +420,28 @@
      This package will always depend on the latest Asahi ARM kernel tools
      available.
  
-   -Package: linux-asahi-arm-6.17
-   +Package: linux-asahi-arm-6.18
+   -Package: linux-asahi-arm-6.18
+   +Package: linux-asahi-arm-6.19
     Architecture: arm64
     Section: kernel
     Provides: kernel-testing--linux-asahi-arm--full--asahi-arm,
-   -Depends: ${misc:Depends}, linux-image-asahi-arm-6.17 (= ${binary:Version}), linux-headers-asahi-arm-6.17 (= ${binary:Version})
-   +Depends: ${misc:Depends}, linux-image-asahi-arm-6.18 (= ${binary:Version}), linux-headers-asahi-arm-6.18 (= ${binary:Version})
+   -Depends: ${misc:Depends}, linux-image-asahi-arm-6.18 (= ${binary:Version}), linux-headers-asahi-arm-6.17 (= ${binary:Version})
+   +Depends: ${misc:Depends}, linux-image-asahi-arm-6.19 (= ${binary:Version}), linux-headers-asahi-arm-6.18 (= ${binary:Version})
     Description: Complete Asahi ARM Linux kernel and headers
      This package will always depend on the latest complete Asahi ARM Linux kernel
      and headers.
    ```
-1. Update `debian/dkms-versions`:
-   ```
-   zfs-linux 2.4.1-1ubuntu1 modulename=zfs debpath=pool/universe/z/%package%/zfs-dkms_%version%_all.deb arch=amd64 arch=arm64 arch=ppc64el arch=s390x rprovides=spl-modules rprovides=spl-dkms rprovides=zfs-modules rprovides=zfs-dkms
-   v4l2loopback 0.15.3-1ubuntu1 modulename=v4l2loopback debpath=pool/universe/v/%package%/v4l2loopback-dkms_%version%_all.deb arch=amd64 rprovides=v4l2loopback-modules rprovides=v4l2loopback-dkms
-   ```
 1. Update kernel major version in `debian/debian.asahi-arm/variants`:
    ```
-   -6.18
+   -6.19
+   ```
+1. Update `debian/changelog`:
+   ```
+   linux-meta-asahi-arm (6.19.0.1001.1) noble; urgency=medium
+
+     * Bump ABI 6.19.0-1001
+
+    -- Andreas Schröder <andreas@kernelpanik.net>  Wed, 25 Mar 2026 21:24:00 +0100
    ```
 1. Build source package:
    ```
