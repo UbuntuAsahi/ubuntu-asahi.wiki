@@ -244,7 +244,7 @@
    ```
    -6.19
    ```
-1. Fix security/apparmor/include/policy_unpack.h b/security/apparmor/include/policy_unpack.h:
+1. Fix `security/apparmor/include/policy_unpack.h`:
    ```
    diff --git a/security/apparmor/include/policy_unpack.h b/security/apparmor/include/policy_unpack.h
    index c24fd23486db..f48c96b7356e 100644
@@ -264,7 +264,7 @@
     bool aa_inbounds(struct aa_ext *e, size_t size);
     size_t aa_unpack_u16_chunk(struct aa_ext *e, char **chunk);
    ```
-1. Fix security/apparmor/policy_unpack.c:
+1. Fix `security/apparmor/policy_unpack.c`:
    ```
    diff --git a/security/apparmor/policy_unpack.c b/security/apparmor/policy_unpack.c
    index 012619b17884..195bfa2cd186 100644
