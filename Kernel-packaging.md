@@ -363,7 +363,7 @@
    ```
 1. Install packages and test booting the new kernel:
    ```
-   sudo apt install ../linux-*6.18.0*.deb
+   sudo apt install ../linux-*6.19.0*.deb
    ```
 1. Build source package:
    ```
@@ -371,7 +371,7 @@
    ```
 1. Upload source package to PPA:
    ```
-   dput ppa:kaazoo/ubuntu-asahi-kernel-updates ../linux-asahi-arm_6.18.0-1001.1_source.changes
+   dput ppa:kaazoo/ubuntu-asahi-kernel-updates ../linux-asahi-arm_6.19.0-1001.1_source.changes
    ```
 
 ## Kernel meta package
@@ -457,5 +457,5 @@
    ```
 1. Upload source package to PPA:
    ```
-   dput ppa:kaazoo/ubuntu-asahi-kernel-updates ../linux-meta-asahi-arm_6.18.0.1001.1_source.changes
+   dput ppa:kaazoo/ubuntu-asahi-kernel-updates ../linux-meta-asahi-arm_6.19.0.1001.1_source.changes
    ```
