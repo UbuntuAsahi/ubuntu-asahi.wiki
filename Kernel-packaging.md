@@ -48,6 +48,8 @@
    ```
 1. Copy `debian.asahi-arm` directory from old Ubuntu Asahi kernel to this newly merged one:
    ```
+   # restore from backup
+
    cd ..
    pull-ppa-source --ppa vpeixoto/asahi linux-asahi-arm noble
    cd ../linux-ubuntu-resolute-bridge-next-6.18
@@ -218,10 +220,7 @@
 1. Find Ubuntu kernel with version 6.19.x in https://code.launchpad.net/~ubuntu-kernel  
    There is the "bridge-next" branch for resolute, which is based on 6.19.8:
    ```
-   # create new clone:
-   git clone --single-branch -b bridge-next https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/resolute linux-ubuntu-resolute-bridge-next
-   cd linux-ubuntu-resolute-bridge-next
-   # or update existing "bridge-next" branch
+   # update existing "bridge-next" branch
    cd linux-ubuntu-resolute-bridge-next
    cp -av debian.asahi-arm debian.asahi-arm_backup
    git checkout bridge-next
@@ -230,41 +229,13 @@
    ```
 1. Rebase all the Asahi changes on top of that:
    ```
-   git remote add asahi https://github.com/AsahiLinux/linux.git
    git fetch asahi
-   git checkout -b ubuntu-asahi-6.19.9-2  asahi-6.19.9-2
+   git checkout -b ubuntu-asahi-6.19.9-2 asahi-6.19.9-2
    git rebase -X ours bridge-next
-   ```
-1. Fix `security/apparmor/lsm.c`:
-   ```
-   diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
-   index 8d2ba2beaa62..fc4e4a3ca7c6 100644
-   --- a/security/apparmor/lsm.c
-   +++ b/security/apparmor/lsm.c
-   @@ -697,6 +697,7 @@ static int common_file_perm(const char *op, struct file *file, u32 mask)
-    {
-           struct aa_label *label;
-           int error = 0;
-   +       bool needput;
- 
-           label = __begin_current_label_crit_section(&needput);
-           error = aa_file_perm(op, current_cred(), label, file, mask, false);
-   @@ -712,7 +713,7 @@ static int apparmor_file_receive(struct file *file)
- 
-    static int apparmor_file_permission(struct file *file, int mask)
-    {
-   -       return common_file_perm(OP_FPERM, file, mask, true);
-   +       return common_file_perm(OP_FPERM, file, mask);
-    }
- 
-    static int apparmor_file_lock(struct file *file, unsigned int cmd)
    ```
 1. Copy `debian.asahi-arm` directory from old Ubuntu Asahi kernel to this newly merged one:
    ```
-   cd ..
-   pull-ppa-source --ppa vpeixoto/asahi linux-asahi-arm noble
-   cd ../linux-ubuntu-resolute-bridge-next-6.18
-   cp -av ../linux-asahi-arm-6.17.0/debian.asahi-arm .
+   mv debian.asahi-arm_backup debian.asahi-arm
    ```
 1. Update `debian/debian.env` to point to `debian.asahi-arm`:
    ```
@@ -272,7 +243,7 @@
    ```
 1. Update kernel major version in `debian/debian.asahi-arm/variants`:
    ```
-   -6.18
+   -6.19
    ```
 1. (noble) Set Rust build tool paths in `debian/debian.asahi-arm/rules.d/arm64.mk`:
    ```
@@ -285,23 +256,18 @@
    rustc = /usr/lib/rust-1.89/bin/rustc
    rustfmt = /usr/lib/rust-1.89/bin/rustfmt
    ```
-1. Update `debian/debian.asahi-arm/dkms-versions`:
-   ```
-   zfs-linux 2.4.1-1ubuntu1 modulename=zfs debpath=pool/universe/z/%package%/zfs-dkms_%version%_all.deb arch=amd64 arch=arm64 arch=ppc64el arch=s390x rprovides=spl-modules rprovides=spl-dkms rprovides=zfs-modules rprovides=zfs-dkms
-   v4l2loopback 0.15.3-1ubuntu1 modulename=v4l2loopback debpath=pool/universe/v/%package%/v4l2loopback-dkms_%version%_all.deb arch=amd64 rprovides=v4l2loopback-modules rprovides=v4l2loopback-dkms
-   ```
 1. Add changelog entry in `debian.asahi-arm/changelog`:
    ```
-   linux-asahi-arm (6.18.0-1001.1) noble; urgency=medium
+   linux-asahi-arm (6.19.0-1001.1) noble; urgency=medium
 
-     * Bump to asahi-6.18.15-1
+     * Bump to asahi-6.19.9-2
      * Build for noble
 
-    -- Andreas Schröder <andreas@kernelpanik.net>  Wed, 12 Mar 2026 00:18:00 +0100
+    -- Andreas Schröder <andreas@kernelpanik.net>  Wed, 25 Mar 2026 07:57:00 +0100
+
    ```
 1. Build, see https://discourse.ubuntu.com/t/how-to-build-your-own-ubuntu-concept-x-elite-kernel/49941 for some discussion on building kernels and config management
    ```
-   sudo apt install libtraceevent-dev libtracefs-dev libbpf-dev libpci-dev libaudit-dev libcap-dev libdebuginfod-dev libiberty-dev libnewt-dev libnuma-dev libunwind8-dev pahole bindgen-0.71 rust-1.89-all rust-1.89-src
    export PATH=/lib/bindgen-0.71/bin:/usr/lib/rust-1.89/bin:$PATH
    fakeroot make rustavailable
    fakeroot ./debian/rules clean
