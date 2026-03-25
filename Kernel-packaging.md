@@ -220,6 +220,7 @@
    ```
    # create new clone:
    git clone --single-branch -b bridge-next https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/resolute linux-ubuntu-resolute-bridge-next
+   cd linux-ubuntu-resolute-bridge-next
    # or update existing "bridge-next" branch
    cd linux-ubuntu-resolute-bridge-next
    cp -av debian.asahi-arm debian.asahi-arm_backup
@@ -229,10 +230,9 @@
    ```
 1. Rebase all the Asahi changes on top of that:
    ```
-   cd linux-ubuntu-resolute-bridge-next-6.18
    git remote add asahi https://github.com/AsahiLinux/linux.git
    git fetch asahi
-   git checkout -b ubuntu-asahi-6.18.15-1 asahi-6.18.15-1
+   git checkout -b ubuntu-asahi-6.19.9-2  asahi-6.19.9-2
    git rebase -X ours bridge-next
    ```
 1. Fix `security/apparmor/lsm.c`:
