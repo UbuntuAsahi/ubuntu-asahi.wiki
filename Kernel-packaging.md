@@ -223,7 +223,7 @@
    dput ppa:kaazoo/ubuntu-asahi-kernel-updates ../linux-meta-asahi-arm_6.18.0.1001.1_source.changes
    ```
 
-# WIP: Kernel package for tag [asahi-6.19.9-2](https://github.com/AsahiLinux/linux/releases/tag/asahi-6.19.9-2)
+# Kernel package for tag [asahi-6.19.9-2](https://github.com/AsahiLinux/linux/releases/tag/asahi-6.19.9-2)
 
 1. Find Ubuntu kernel with version 6.19.x in https://code.launchpad.net/~ubuntu-kernel  
    There is the "bridge-next" branch for resolute, which is based on 6.19.8:
