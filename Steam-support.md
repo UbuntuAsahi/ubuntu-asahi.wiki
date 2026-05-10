@@ -5,6 +5,7 @@ The page has been moved here in order to allow contribution from others.
 
 # Updates
 
+* 2026-05-01: The RootFS tarball includes Mesa 26.0.6 from kisak's PPA
 * 2026-03-01: The RootFS tarball includes Mesa 26.0.1 from kisak's PPA
 * 2026-02-11: The RootFS tarball includes Mesa 25.3.5 from kisak's PPA
 * 2026-02-09: The following packages have been updated:
