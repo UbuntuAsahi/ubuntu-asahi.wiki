@@ -459,3 +459,20 @@
    ```
    dput ppa:kaazoo/ubuntu-asahi-kernel-updates ../linux-meta-asahi-arm_6.19.0.1001.1_source.changes
    ```
+
+# Kernel package for tag [asahi-6.19.14-2](https://github.com/AsahiLinux/linux/releases/tag/asahi-6.19.14-2)
+
+* Basically same approach as before, but with additional fix required:
+```
+diff --git a/fs/overlayfs/params.c b/fs/overlayfs/params.c
+index 32a6e2d5ec4b..3eb5c2f2eb7c 100644
+--- a/fs/overlayfs/params.c
++++ b/fs/overlayfs/params.c
+@@ -827,6 +827,7 @@ int ovl_init_fs_context(struct fs_context *fc)
+        ofs->config.nfs_export          = ovl_nfs_export_def;
+        ofs->config.xino                = ovl_xino_def();
+        ofs->config.metacopy            = ovl_metacopy_def;
++       ofs->config.fsync_mode          = ovl_fsync_mode_def();
+        if (fc->user_ns != &init_user_ns)
+                ofs->config.userxattr = true;
+```
