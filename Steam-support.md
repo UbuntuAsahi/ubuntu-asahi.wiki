@@ -104,7 +104,7 @@ Pin-Priority: 1001
 
 Install steam, along with all dependencies:
 ```
-$ sudo apt install steam
+$ sudo apt install steam socat
 ```
 
 # FEX
