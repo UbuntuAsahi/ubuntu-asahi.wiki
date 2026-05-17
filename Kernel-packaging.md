@@ -476,3 +476,177 @@ index 32a6e2d5ec4b..3eb5c2f2eb7c 100644
         if (fc->user_ns != &init_user_ns)
                 ofs->config.userxattr = true;
 ```
+
+# Kernel package for tag [asahi-7.0.8-1](https://github.com/AsahiLinux/linux/releases/tag/asahi-7.0.8-1)
+
+1. Find Ubuntu kernel with version 7.0.x in https://code.launchpad.net/~ubuntu-kernel  
+   There is the "master-next" branch for resolute, which is based on 7.0.x:
+   ```
+   cd linux-ubuntu-resolute-bridge-next
+   cp -av debian.asahi-arm debian.asahi-arm_backup
+   git fetch --all
+   git fetch origin refs/heads/master-next:refs/remotes/origin/master-next
+   git checkout -b master-next origin/master-next
+   ```
+1. Rebase all the Asahi changes on top of that:
+   ```
+   git checkout -b ubuntu-asahi-7.0.8-1 asahi-7.0.8-1
+   git rebase -X ours master-next
+   ```
+1. Copy `debian.asahi-arm` directory from old Ubuntu Asahi kernel to this newly merged one:
+   ```
+   mv debian.asahi-arm_backup debian.asahi-arm
+   ```
+1. Update `debian/debian.env` to point to `debian.asahi-arm`:
+   ```
+   DEBIAN=debian.asahi-arm
+   ```
+1. Update kernel major version in `debian/debian.asahi-arm/variants`:
+   ```
+   -7.0
+   ```
+1. (noble) Set Rust build tool paths in `debian/debian.asahi-arm/rules.d/arm64.mk`:
+   ```
+   rustc = /usr/lib/rust-1.89/bin/rustc
+   rustfmt = /usr/lib/rust-1.89/bin/rustfmt
+   bindgen = /lib/bindgen-0.71/bin/bindgen
+   ```
+1. (questing) Set Rust build tool paths in `debian/debian.asahi-arm/rules.d/arm64.mk`:
+   ```
+   rustc = /usr/lib/rust-1.89/bin/rustc
+   rustfmt = /usr/lib/rust-1.89/bin/rustfmt
+   ```
+1. Add changelog entry in `debian.asahi-arm/changelog`:
+   ```
+   linux-asahi-arm (7.0.0-1001.1) noble; urgency=medium
+
+     * Bump to asahi-7.0.8-1
+     * Build for noble
+
+    -- Andreas Schröder <andreas@kernelpanik.net>  Sun, 17 May 2026 10:26:00 +0200
+
+   ```
+1. Build, see https://discourse.ubuntu.com/t/how-to-build-your-own-ubuntu-concept-x-elite-kernel/49941 for some discussion on building kernels and config management
+   ```
+   export PATH=/lib/bindgen-0.71/bin:/usr/lib/rust-1.89/bin:$PATH
+   fakeroot make rustavailable
+   fakeroot ./debian/rules clean
+   ./debian/rules updateconfigs
+   ```
+1. (noble) Remove options from `debian.asahi-arm/config/annotations`:
+   ```
+   CONFIG_DRM_MSM_VALIDATE_XML
+   ```
+1. (questing) Remove options from `debian.asahi-arm/config/annotations`:
+   ```
+   CONFIG_DRM_MSM_VALIDATE_XML
+   CONFIG_CC_HAS_COUNTED_BY
+   CONFIG_CC_HAS_MIN_FUNCTION_ALIGNMENT
+   CONFIG_CC_HAS_MULTIDIMENSIONAL_NONSTRING
+   CONFIG_CC_HAS_SANE_FUNCTION_ALIGNMENT
+   CONFIG_RELR
+   CONFIG_RUSTC_LLVM_VERSION
+   CONFIG_TOOLS_SUPPORT_RELR
+   ```
+1. Build binary packages:
+   ```
+   dpkg-buildpackage -b -nc
+   ```
+1. Install packages and test booting the new kernel:
+   ```
+   sudo apt install ../linux-*7.0.0*.deb
+   ```
+1. Build source package:
+   ```
+   dpkg-buildpackage -S
+   ```
+1. Upload source package to PPA:
+   ```
+   dput ppa:kaazoo/ubuntu-asahi-kernel-updates ../linux-asahi-arm_7.0.0-1001.1_source.changes
+   ```
+
+## Kernel meta package
+
+1. Copy directory:
+   ```
+   cp -av linux-meta-asahi-arm-6.19.0.1003.1 linux-meta-asahi-arm-7.0.0.1001.1
+   cd linux-meta-asahi-arm-7.0.0.1001.1
+   ```
+1. Edit `debian/control` and replace version:
+   ```
+   diff -urN linux-meta-asahi-arm-6.19.0.1003.1/debian/control linux-meta-asahi-arm-7.0.0.1001.1/debian/control
+   --- linux-meta-asahi-arm-6.19.0.1003.1/debian/control	2026-05-11 13:34:09.985566150 +0200
+   +++ linux-meta-asahi-arm-7.0.0.1001.1/debian/control	2026-05-17 15:33:09.226944262 +0200
+   @@ -5,8 +5,8 @@
+    Standards-Version: 3.9.8
+    Build-Depends: dpkg (>= 1.13.19), debhelper (>= 9), gawk
+    Build-Depends-Arch:
+   - linux-asahi-arm-headers-6.19.0-1003,
+   - linux-headers-6.19.0-1003-asahi-arm,
+   + linux-asahi-arm-headers-7.0.0-1001,
+   + linux-headers-7.0.0-1001-asahi-arm,
+    Vcs-Git: git://git.launchpad.net/~ubuntu-asahi/+git/linux-meta-asahi-arm -b asahi-arm-6.12
+ 
+    Package: linux-headers-apple-arm
+   @@ -40,7 +40,7 @@
+    Description: Complete Asahi ARM Linux kernel and headers (dummy transitional packages)
+     Transitional package for upgrades from linux-apple-arm to linux-asahi-arm.
+ 
+   -Package: linux-headers-asahi-arm-6.19
+   +Package: linux-headers-asahi-arm-7.0
+    Architecture: arm64
+    Section: kernel
+    Depends: ${misc:Depends}, linux-headers-${kernel-abi-version}-asahi-arm
+   @@ -48,7 +48,7 @@
+     This package will always depend on the latest Asahi ARM kernel headers
+     available.
+ 
+   -Package: linux-image-asahi-arm-6.19
+   +Package: linux-image-asahi-arm-7.0
+    Architecture: arm64
+    Section: kernel
+    Provides: ${dkms:v4l2loopback-modules} ${dkms:zfs-modules} ${dkms:virtualbox-guest-modules} ${dkms:wireguard-linux-compat-modules}
+   @@ -57,7 +57,7 @@
+     This package will always depend on the latest Asahi ARM kernel image
+     available.
+ 
+   -Package: linux-tools-asahi-arm-6.19
+   +Package: linux-tools-asahi-arm-7.0
+    Architecture: arm64
+    Section: kernel
+    Provides: linux-tools
+   @@ -66,11 +66,11 @@
+     This package will always depend on the latest Asahi ARM kernel tools
+     available.
+ 
+   -Package: linux-asahi-arm-6.19
+   +Package: linux-asahi-arm-7.0
+    Architecture: arm64
+    Section: kernel
+    Provides: kernel-testing--linux-asahi-arm--full--asahi-arm,
+   -Depends: ${misc:Depends}, linux-image-asahi-arm-6.19 (= ${binary:Version}), linux-headers-asahi-arm-6.19 (= ${binary:Version})
+   +Depends: ${misc:Depends}, linux-image-asahi-arm-7.0 (= ${binary:Version}), linux-headers-asahi-arm-7.0 (= ${binary:Version})
+    Description: Complete Asahi ARM Linux kernel and headers
+     This package will always depend on the latest complete Asahi ARM Linux kernel
+     and headers.
+   ```
+1. Update kernel major version in `debian/debian.asahi-arm/variants`:
+   ```
+   -7.0
+   ```
+1. Update `debian/changelog`:
+   ```
+   linux-meta-asahi-arm (7.0.0.1001.1) noble; urgency=medium
+
+     * Bump ABI 7.0.0.1001.1
+
+    -- Andreas Schröder <andreas@kernelpanik.net>  Sun, 17 May 2026 13:39:00 +0200
+   ```
+1. Build source package:
+   ```
+   dpkg-buildpackage -S
+   ```
+1. Upload source package to PPA:
+   ```
+   dput ppa:kaazoo/ubuntu-asahi-kernel-updates ../linux-meta-asahi-arm_7.0.0.1001.1_source.changes
+   ```
