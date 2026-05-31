@@ -121,7 +121,7 @@ $ sudo apt install fex-emu-armv8.4
 # FEX root fileystem
 
 FEX needs a root filesystem based on the same Ubuntu release that is running locally, but with i386 and amd64 packages, in order to support 32 and 64 bit applications.
-It's based on Ubuntu 25.10, which works on both 24.04 and 25.10 as host system.
+It's based on Ubuntu 26.04, which works on 24.04, 25.10 and 26.04 as host system.
 
 You can download a tarball that I created or you build your own.
 
