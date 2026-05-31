@@ -5,15 +5,16 @@ The page has been moved here in order to allow contribution from others.
 
 # Updates
 
-* 2026-05-01: The RootFS tarball includes Mesa 26.0.6 from kisak's PPA
-* 2026-03-01: The RootFS tarball includes Mesa 26.0.1 from kisak's PPA
-* 2026-02-11: The RootFS tarball includes Mesa 25.3.5 from kisak's PPA
+* 2026-05-31: The RootFS tarball has been updated to Ubuntu 26.04 (resolute) and Mesa 26.1.1 from kisak's PPA.
+* 2026-05-01: The RootFS tarball includes Mesa 26.0.6 from kisak's PPA.
+* 2026-03-01: The RootFS tarball includes Mesa 26.0.1 from kisak's PPA.
+* 2026-02-11: The RootFS tarball includes Mesa 25.3.5 from kisak's PPA.
 * 2026-02-09: The following packages have been updated:
   * libkrunfw 5.2.0
   * libkrun 1.17.2
   * muvm 0.5.0
-* 2025-11-30: The RootFS tarball includes Mesa 25.3.0 from kisak's PPA
-* 2025-11-14: The RootFS tarball includes Mesa 25.2.7 from kisak's PPA
+* 2025-11-30: The RootFS tarball includes Mesa 25.3.0 from kisak's PPA.
+* 2025-11-14: The RootFS tarball includes Mesa 25.2.7 from kisak's PPA.
 * 2025-11-03: The RootFS tarball has been updated to Ubuntu 25.10 (questing), which also works if the host system is Ubuntu 24.04 (noble).
 
   The RootFS tarball includes Mesa 25.2.6 from kisak's PPA.
@@ -128,11 +129,11 @@ You can download a tarball that I created or you build your own.
 
 ```
 $ cd ~/Downloads
-$ wget https://kernelpanik.net/content/images/Stage2_ubuntu-base-25.10-base-amd64.tar.gz
-$ mkdir -p ~/.fex-emu/RootFS/Ubuntu_25_10
-$ tar -xvzf Stage2_ubuntu-base-25.10-base-amd64.tar.gz -C ~/.fex-emu/RootFS/Ubuntu_25_10
+$ wget https://kernelpanik.net/content/images/Stage2_ubuntu-base-26.04-base-amd64.tar.gz
+$ mkdir -p ~/.fex-emu/RootFS/Ubuntu_26_04
+$ tar -xvzf Stage2_ubuntu-base-26.04-base-amd64.tar.gz -C ~/.fex-emu/RootFS/Ubuntu_26_04
 ```
-Afterwards, run FEXConfig and select `Ubuntu_25_10` as root FS.
+Afterwards, run FEXConfig and select `Ubuntu_26_04` as root FS.
 
 ## Build your own
 
@@ -142,10 +143,10 @@ A FEX root fs can be created with https://github.com/FEX-Emu/RootFS but needs to
 $ cd ~/Downloads
 $ git clone https://github.com/kaazoo/RootFS.git
 $ cd RootFS
-$ ./build_image.py -disable-kvm Configs/Ubuntu_25_10_asahi.json cache_dir rootfs_dir
-$ rsync -av rootfs_dir/Stage1_RootFS/ ~/.fex-emu/RootFS/Ubuntu_25_10
+$ ./build_image.py -disable-kvm Configs/Ubuntu_26_04_asahi.json cache_dir rootfs_dir
+$ rsync -av rootfs_dir/Stage1_RootFS/ ~/.fex-emu/RootFS/Ubuntu_26_04
 ```
-Afterwards, run FEXConfig and select `Ubuntu_25_10` as root FS.
+Afterwards, run FEXConfig and select `Ubuntu_26_04` as root FS.
 
 # Launch Steam
 
