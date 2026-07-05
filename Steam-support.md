@@ -1,10 +1,11 @@
 # Introduction
 
-The instructions below are based on https://kernelpanik.net/vulkan_and_steam_on_ubuntu_asahi/ and should work on both 24.04 (noble) and 25.10 (questing).
+The instructions below are based on https://kernelpanik.net/vulkan_and_steam_on_ubuntu_asahi/ and should work on 26.04 (resolute), 25.10 (questing) and 24.04 (noble).
 The page has been moved here in order to allow contribution from others.
 
 # Updates
 
+* 2026-07-05: The RootFS tarball includes Mesa 26.1.4 from kisak's PPA.
 * 2026-05-31: The RootFS tarball has been updated to Ubuntu 26.04 (resolute) and Mesa 26.1.1 from kisak's PPA.
 * 2026-05-01: The RootFS tarball includes Mesa 26.0.6 from kisak's PPA.
 * 2026-03-01: The RootFS tarball includes Mesa 26.0.1 from kisak's PPA.
