@@ -4,8 +4,13 @@ The instructions below are based on https://kernelpanik.net/vulkan_and_steam_on_
 The page has been moved here in order to allow contribution from others.
 
 # Updates
-
+* 2026-08-28: The following packages have been updated:
+  * libkrunfw 5.5.0
+  * libkrun 1.19.4
+* 2026-07-21: A new package "steam-arm64" has been added, which is based on the arm64 variant of Steam. Can be installed in parallel to the previous "steam" package. Run Steam with "steam-arm64" command.
 * 2026-07-05: The RootFS tarball includes Mesa 26.1.4 from kisak's PPA.
+* 2026-06-07: The following packages have been updated:
+  * muvm 0.6.0
 * 2026-05-31: The RootFS tarball has been updated to Ubuntu 26.04 (resolute) and Mesa 26.1.1 from kisak's PPA.
 * 2026-05-01: The RootFS tarball includes Mesa 26.0.6 from kisak's PPA.
 * 2026-03-01: The RootFS tarball includes Mesa 26.0.1 from kisak's PPA.
