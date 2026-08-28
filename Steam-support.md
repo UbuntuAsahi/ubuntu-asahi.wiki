@@ -3,11 +3,15 @@
 The instructions below are based on https://kernelpanik.net/vulkan_and_steam_on_ubuntu_asahi/ and should work on 26.04 (resolute), 25.10 (questing) and 24.04 (noble).
 The page has been moved here in order to allow contribution from others.
 
+**Note:** As of 2026-06-07 new package versions will only be provided for 26.04 (resolute), as it's lots of extra effort to satisfy the build dependencies on older Ubuntu releases.
+
 # Updates
 * 2026-08-28: The following packages have been updated:
   * libkrunfw 5.5.0
   * libkrun 1.19.4
-* 2026-07-21: A new package "steam-arm64" has been added, which is based on the arm64 variant of Steam. Can be installed in parallel to the previous "steam" package. Run Steam with "steam-arm64" command.
+* 2026-07-21: A new package "steam-arm64" has been added, which is based on the arm64 variant of Steam.  
+Can be installed in parallel to the previous "steam" package. Run Steam with "steam-arm64" command.  
+On first run GE-Proton arm64 version 11-1 will be installed and should be selected in game settings for compatibility. It also bundles FEX, so you don't necessarily need to install FEX yourself anymore.
 * 2026-07-05: The RootFS tarball includes Mesa 26.1.4 from kisak's PPA.
 * 2026-06-07: The following packages have been updated:
   * muvm 0.6.0
