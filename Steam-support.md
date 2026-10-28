@@ -6,6 +6,11 @@ The page has been moved here in order to allow contribution from others.
 **Note:** As of 2026-06-07 new package versions will only be provided for 26.04 (resolute), as it's lots of extra effort to satisfy the build dependencies on older Ubuntu releases.
 
 # Updates
+* 2026-10-28: The following packages have been updated:
+  * libkrunfw 5.6.2
+  * libkrun 1.19.7
+  * muvm 0.7.0
+  * steam-arm64 0.03
 * 2026-08-28: The following packages have been updated:
   * libkrunfw 5.5.0
   * libkrun 1.19.4
